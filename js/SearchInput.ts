@@ -1,4 +1,4 @@
-import { AjaxData, Api, State, StateLoad } from 'datatables.net';
+import { AjaxData, Api, State, StateLoad, util } from 'datatables.net';
 import icons from './icons';
 import { createElement } from './util';
 
@@ -299,6 +299,7 @@ export default class SearchInput {
 
 		let dom = this._dom;
 		let originalIdx = idx;
+		let searchDelay = dt.settings()[0].searchDelay;
 
 		dom.input.setAttribute('type', 'text');
 		dom.container.append(dom.title, dom.inputs);
@@ -323,6 +324,14 @@ export default class SearchInput {
 		let clearClick = () => {
 			this.clear();
 		};
+
+		// When searchDelay is specified on the main table, we can enact it here
+		// as well. Note that it is only on the text area input, not the select
+		// as we want debounce to happen on text input only, while select input
+		// is slower for the end user, so it can just be enacted immediately.
+		if (searchDelay) {
+			inputInput = util.debounce(inputInput, searchDelay);
+		}
 
 		dom.input.addEventListener('input', inputInput);
 		dom.select.addEventListener('input', selectInput);

@@ -13,6 +13,8 @@
 
 		It should be noted that `-content search` should generally be used rather than this one directly, as `-content search` will select the most appropriate search input based on the column type.
 
+		As of ColumnControl 2.2 the search input will debounce the end user input if `-init searchDelay` is specified in the host DataTable. This results in the search operation being applied when the user stops typing (or pauses for the specified period), rather than running the search on each key press. This is particularly useful when using [server-side processing](https://datatables.net/manual/core/server-side).
+
 		Examples showing the use of this content type [are available on the DataTables website](https://datatables.net/extensions/columncontrol/examples/searchDates/).
 
 		### Display
