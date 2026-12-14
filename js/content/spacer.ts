@@ -1,5 +1,5 @@
 import { createElement } from '../util';
-import { IContentPlugin, IContentConfig } from './content';
+import { IContentConfig, IContentPlugin } from './content';
 
 export interface ISpacerConfig extends IContentConfig {
 	/** Element class name */
@@ -7,6 +7,12 @@ export interface ISpacerConfig extends IContentConfig {
 
 	/** Element text (shown in dropdown) */
 	text: string;
+
+	/**
+	 * Button text default - if no button specific text, or language string for
+	 * the button is given.
+	 */
+	textDefault: string;
 }
 
 export interface ISpacer extends Partial<ISpacerConfig> {
@@ -16,7 +22,8 @@ export interface ISpacer extends Partial<ISpacerConfig> {
 export default {
 	defaults: {
 		className: 'dtcc-spacer',
-		text: ''
+		text: null,
+		textDefault: ''
 	},
 
 	init(config) {
@@ -25,7 +32,7 @@ export default {
 		let spacer = createElement(
 			'div',
 			config.className,
-			dt.i18n('columnControl.spacer', config.text)
+			config.text ?? dt.i18n('columnControl.spacer', config.textDefault)
 		);
 
 		spacer.setAttribute('role', 'separator');

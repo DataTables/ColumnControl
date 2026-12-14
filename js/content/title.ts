@@ -1,5 +1,5 @@
 import { createElement } from '../util';
-import { IContentPlugin, IContentConfig } from './content';
+import { IContentConfig, IContentPlugin } from './content';
 
 export interface ITitleConfig extends IContentConfig {
 	/** Element class name */

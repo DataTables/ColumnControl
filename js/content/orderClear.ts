@@ -1,5 +1,5 @@
 import Button from '../Button';
-import { IContentPlugin, IContentConfig } from './content';
+import { IContentConfig, IContentPlugin } from './content';
 
 export interface IOrderClearConfig extends IContentConfig {
 	/** Button class name */
@@ -20,13 +20,15 @@ export default {
 	defaults: {
 		className: 'orderClear',
 		icon: 'orderClear',
-		text: 'Clear sort'
+		text: null
 	},
 
 	init(config) {
 		let dt = this.dt();
 		let btn = new Button(dt, this)
-			.text(dt.i18n('columnControl.orderClear', config.text))
+			.text(
+				config.text ?? dt.i18n('columnControl.orderClear', 'Clear sort')
+			)
 			.icon(config.icon)
 			.className(config.className)
 			.handler(() => {

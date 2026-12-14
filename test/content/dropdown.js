@@ -35,9 +35,7 @@ describe('columnControl - dropdown', function () {
 		});
 
 		it('Shows dropdown when clicked', () => {
-			$('.dtcc-button_dropdown')
-				.eq(1)
-				.trigger('click');
+			$('.dtcc-button_dropdown').eq(1).trigger('click');
 
 			expect($('.dtcc-dropdown').length).toBe(1);
 		});
@@ -47,9 +45,7 @@ describe('columnControl - dropdown', function () {
 		});
 
 		it("Clicking a button doesn't hide the dropdown", () => {
-			$('.dtcc-dropdown .dtcc-button')
-				.eq(0)
-				.trigger('click');
+			$('.dtcc-dropdown .dtcc-button').eq(0).trigger('click');
 
 			expect($('.dtcc-dropdown').length).toBe(1);
 		});
@@ -61,33 +57,25 @@ describe('columnControl - dropdown', function () {
 		});
 
 		it('Show the dropdown again', () => {
-			$('.dtcc-button_dropdown')
-				.eq(1)
-				.trigger('click');
+			$('.dtcc-button_dropdown').eq(1).trigger('click');
 
 			expect($('.dtcc-dropdown').length).toBe(1);
 		});
 
 		it('Click the button again while the dropdown is shown, hides it (toggle)', () => {
-			$('.dtcc-button_dropdown')
-				.eq(1)
-				.trigger('click');
+			$('.dtcc-button_dropdown').eq(1).trigger('click');
 
 			expect($('.dtcc-dropdown').length).toBe(0);
 		});
 
 		it('And another click shows it', () => {
-			$('.dtcc-button_dropdown')
-				.eq(1)
-				.trigger('click');
+			$('.dtcc-button_dropdown').eq(1).trigger('click');
 
 			expect($('.dtcc-dropdown').length).toBe(1);
 		});
 
 		it('Destroying the DataTable while the dropdown is open removes the dropdown', () => {
-			$('.dtcc-button_dropdown')
-				.eq(1)
-				.trigger('click');
+			$('.dtcc-button_dropdown').eq(1).trigger('click');
 
 			table.destroy();
 		});
@@ -113,9 +101,7 @@ describe('columnControl - dropdown', function () {
 		});
 
 		it('First dropdown has two buttons', () => {
-			$('.dtcc-button_dropdown')
-				.eq(0)
-				.trigger('click');
+			$('.dtcc-button_dropdown').eq(0).trigger('click');
 
 			expect($('.dtcc-dropdown .dtcc-button').length).toBe(2);
 		});
@@ -125,9 +111,7 @@ describe('columnControl - dropdown', function () {
 		});
 
 		it('Second dropdown has a search input', () => {
-			$('.dtcc-button_dropdown')
-				.eq(1)
-				.trigger('click');
+			$('.dtcc-button_dropdown').eq(1).trigger('click');
 
 			expect($('.dtcc-dropdown .dtcc-button').length).toBe(0);
 			expect($('.dtcc-dropdown input').length).toBe(1);
@@ -157,15 +141,15 @@ describe('columnControl - dropdown', function () {
 		});
 
 		it('Show dropdown', () => {
-			$('.dtcc-button_dropdown')
-				.eq(0)
-				.trigger('click');
+			$('.dtcc-button_dropdown').eq(0).trigger('click');
 
 			expect($('.dtcc-dropdown').length).toBe(1);
 		});
 
 		it('Got default title', () => {
-			expect($('.dtcc-dropdown .dtcc-button-text').text()).toBe('More...');
+			expect($('.dtcc-dropdown .dtcc-button-text').text()).toBe(
+				'More...'
+			);
 		});
 
 		dt.html('basic');
@@ -183,9 +167,7 @@ describe('columnControl - dropdown', function () {
 				]
 			});
 
-			$('.dtcc-button_dropdown')
-				.eq(0)
-				.trigger('click');
+			$('.dtcc-button_dropdown').eq(0).trigger('click');
 
 			expect($('.dtcc-dropdown .dtcc-button-text').text()).toBe('TestA');
 		});
@@ -209,11 +191,49 @@ describe('columnControl - dropdown', function () {
 				}
 			});
 
-			$('.dtcc-button_dropdown')
-				.eq(0)
-				.trigger('click');
+			$('.dtcc-button_dropdown').eq(0).trigger('click');
 
 			expect($('.dtcc-dropdown .dtcc-button-text').text()).toBe('TestB');
+		});
+	});
+
+	describe('Independent text', function () {
+		let table;
+
+		dt.html('basic');
+
+		it('Top level dropdown text customisation', () => {
+			table = new DataTable('#example', {
+				columnControl: [
+					{
+						extend: 'dropdown',
+						text: 'My menu',
+						content: ['orderAsc', 'orderDesc', 'colVisDropdown']
+					}
+				],
+				language: {
+					columnControl: {
+						dropdown: 'More...',
+						colVisDropdown: 'Column visibility'
+					}
+				}
+			});
+
+			expect(
+				$('.dtcc-button.dtcc-button_dropdown').attr('aria-label')
+			).toBe('My menu');
+		});
+
+		it('Top level dropdown text customisation', () => {
+			table
+				.column(0)
+				.header()
+				.querySelector('button.dtcc-button_dropdown')
+				.click();
+
+			expect($('.dtcc-dropdown-liner .dtcc-button_dropdown').text()).toBe(
+				'Column visibility'
+			);
 		});
 	});
 });

@@ -4,6 +4,12 @@ import { ISearchListConfig } from './searchList';
 export interface ISearchDropdownConfig extends ISearchListConfig {
 	/** Button config */
 	text: string;
+
+	/**
+	 * Button text default - if no button specific text, or language string for
+	 * the button is given.
+	 */
+	textDefault: string;
 }
 
 export interface ISearchDropdown extends Partial<ISearchDropdownConfig> {
@@ -19,12 +25,14 @@ export default {
 		columns: '',
 		hidable: true,
 		options: null,
-		orthogonal: 'display'
-,		placeholder: '',
+		orthogonal: 'display',
+		placeholder: '',
 		search: true,
 		select: true,
-		text: 'Search',
-		title: '',
+		text: null,
+		textDefault: 'Search',
+		title: null,
+		titleDefault: '',
 		titleAttr: ''
 	},
 
@@ -35,7 +43,10 @@ export default {
 			extend: 'dropdown',
 			icon: 'search',
 			iconActive: 'searchActive',
-			text: dt.i18n('columnControl.searchDropdown', config.text),
+			text: config.text ?? dt.i18n(
+				'columnControl.searchDropdown',
+				config.textDefault
+			),
 			content: [
 				Object.assign(config, {
 					extend: 'search'

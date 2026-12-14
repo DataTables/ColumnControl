@@ -12,7 +12,8 @@ export default {
 		iconDesc: 'orderDesc',
 		iconNone: 'orderNone',
 		statusOnly: true,
-		text: 'Sort status'
+		text: null,
+		textDefault: 'Sort status'
 	},
 
 	extend(config) {

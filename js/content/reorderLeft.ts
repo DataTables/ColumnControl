@@ -1,5 +1,5 @@
 import Button from '../Button';
-import { IContentPlugin, IContentConfig } from './content';
+import { IContentConfig, IContentPlugin } from './content';
 
 export interface IReorderLeftConfig extends IContentConfig {
 	/** Button class name */
@@ -10,6 +10,12 @@ export interface IReorderLeftConfig extends IContentConfig {
 
 	/** Button text (shown in dropdown) */
 	text: string;
+
+	/**
+	 * Button text default - if no button specific text, or language string for
+	 * the button is given.
+	 */
+	textDefault: string;
 }
 
 export interface IReorderLeft extends Partial<IReorderLeftConfig> {
@@ -20,13 +26,17 @@ export default {
 	defaults: {
 		className: 'reorderLeft',
 		icon: 'moveLeft',
-		text: 'Move column left'
+		text: null,
+		textDefault: 'Move column left'
 	},
 
 	init(config) {
 		let dt = this.dt();
 		let btn = new Button(dt, this)
-			.text(dt.i18n('columnControl.reorderLeft', config.text))
+			.text(
+				config.text ??
+					dt.i18n('columnControl.reorderLeft', config.textDefault)
+			)
 			.icon(config.icon)
 			.className(config.className)
 			.handler(() => {

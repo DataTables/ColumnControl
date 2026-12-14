@@ -11,6 +11,12 @@ export interface IReorderConfig extends IContentConfig {
 
 	/** Button text (shown in dropdown) */
 	text: string;
+
+	/**
+	 * Button text default - if no button specific text, or language string for
+	 * the button is given.
+	 */
+	textDefault: string;
 }
 
 export interface IReorder extends Partial<IReorderConfig> {
@@ -21,18 +27,22 @@ export default {
 	defaults: {
 		className: 'reorder',
 		icon: 'move',
-		text: 'Reorder columns'
+		text: null,
+		textDefault: 'Reorder columns'
 	},
 
 	init(config) {
 		let dt = this.dt();
 		let btn = new Button(dt, this)
-			.text(dt.i18n('columnControl.reorder', config.text))
+			.text(
+				config.text ??
+					dt.i18n('columnControl.reorder', config.textDefault)
+			)
 			.icon(config.icon)
 			.className(config.className);
 
-		// The event handling for this is done in ColReorder._addListener - no event
-		// handler needed here for click / drag
+		// The event handling for this is done in ColReorder._addListener - no
+		// event handler needed here for click / drag
 
 		if (this.idx() === 0) {
 			btn.enable(false);
@@ -42,7 +52,8 @@ export default {
 			btn.enable(this.idx() > 0);
 		});
 
-		// If ColReorder wasn't initialised on this DataTable, then we need to add it
+		// If ColReorder wasn't initialised on this DataTable, then we need to
+		// add it
 		if (!(dt.init() as any).colReorder) {
 			new (DataTable as any).ColReorder(dt, {});
 		}

@@ -1,6 +1,6 @@
 import Button from '../Button';
 import CheckList from '../CheckList';
-import { IContentPlugin, IContentConfig } from './content';
+import { IContentConfig, IContentPlugin } from './content';
 
 export interface IColVisConfig extends IContentConfig {
 	/** Container class name */
@@ -17,6 +17,9 @@ export interface IColVisConfig extends IContentConfig {
 
 	/** Text shown above the column list */
 	title: string;
+
+	/** Column list title if no specific text, or language string is given. */
+	titleDefault: string;
 }
 
 export interface IColVis extends Partial<IColVisConfig> {
@@ -29,7 +32,8 @@ export default {
 		columns: '',
 		search: false,
 		select: false,
-		title: 'Column visibility'
+		title: null,
+		titleDefault: 'Column visibility'
 	},
 
 	init(config) {
@@ -38,7 +42,10 @@ export default {
 			search: config.search,
 			select: config.select
 		})
-			.title(dt.i18n('columnControl.colVis', config.title))
+			.title(
+				config.title ??
+					dt.i18n('columnControl.colVis', config.titleDefault)
+			)
 			.handler((e, btn, buttons) => {
 				if (btn) {
 					btn.active(!btn.active());
@@ -49,7 +56,7 @@ export default {
 
 		// Need to apply in a loop to allow for select all / select none
 		let apply = (buttons: Button[]) => {
-			for (let i=0 ; i<buttons.length ; i++) {
+			for (let i = 0; i < buttons.length; i++) {
 				let btn = buttons[i];
 				let idx = btn.value();
 				let col = dt.column(idx);
@@ -57,7 +64,7 @@ export default {
 				if (btn.active() && !col.visible()) {
 					col.visible(true);
 				}
-				else if (! btn.active() && col.visible()) {
+				else if (!btn.active() && col.visible()) {
 					col.visible(false);
 				}
 			}

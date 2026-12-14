@@ -18,7 +18,13 @@ export interface IOrderConfig extends IContentConfig {
 	statusOnly: boolean;
 
 	/** Button text (shown in dropdowns) */
-	text: string;
+	text: string | null;
+
+	/**
+	 * Button text default - if no button specific text, or language string for
+	 * the button is given.
+	 */
+	textDefault: string;
 }
 
 export interface IOrder extends Partial<IOrderConfig> {
@@ -32,13 +38,16 @@ export default {
 		iconDesc: 'orderDesc',
 		iconNone: 'orderNone',
 		statusOnly: false,
-		text: 'Toggle ordering'
+		text: null,
+		textDefault: 'Toggle ordering'
 	},
 
 	init(config) {
 		let dt = this.dt();
 		let btn = new Button(dt, this)
-			.text(dt.i18n('columnControl.order', config.text))
+			.text(
+				config.text ?? dt.i18n('columnControl.order', config.textDefault)
+			)
 			.icon('orderAsc')
 			.className(config.className);
 
@@ -51,7 +60,7 @@ export default {
 		}
 
 		dt.on('order', (e, s, order) => {
-			let found = order.find((o) => o.col === this.idx());
+			let found = order.find(o => o.col === this.idx());
 
 			if (!found) {
 				btn.active(false).icon(config.iconNone);

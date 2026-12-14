@@ -1,5 +1,5 @@
 import Button from '../Button';
-import { IContentPlugin, IContentConfig } from './content';
+import { IContentConfig, IContentPlugin } from './content';
 
 export interface IRowGroup extends IContentConfig {
 	/** Button class name */
@@ -13,6 +13,12 @@ export interface IRowGroup extends IContentConfig {
 
 	/** Button text (shown in dropdown) */
 	text: string;
+
+	/**
+	 * Button text default - if no button specific text, or language string for
+	 * the button is given.
+	 */
+	textDefault: string;
 }
 
 export interface IOrderAsc extends Partial<IRowGroup> {
@@ -43,14 +49,12 @@ export function rowGroupAdd(dt: any, dataSrc: any) {
  * Always want an array return
  *
  * @param dt DataTable API instance
- * @returns 
+ * @returns
  */
 export function rowGroupApplied(dt: any): any[] {
 	let applied = (dt as any).rowGroup().dataSrc();
 
-	return Array.isArray(applied)
-		? applied
-		: [applied];
+	return Array.isArray(applied) ? applied : [applied];
 }
 
 /**
@@ -87,13 +91,17 @@ export default {
 		className: 'rowGroup',
 		icon: 'groupTop',
 		order: true,
-		text: 'Group rows'
+		text: null,
+		textDefault: 'Group rows'
 	},
 
 	init(config) {
 		let dt = this.dt();
 		let btn = new Button(dt, this)
-			.text(dt.i18n('columnControl.rowGroup', config.text))
+			.text(
+				config.text ??
+					dt.i18n('columnControl.rowGroup', config.textDefault)
+			)
 			.icon(config.icon)
 			.className(config.className)
 			.handler(() => {

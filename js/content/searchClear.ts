@@ -10,6 +10,12 @@ export interface ISearchClearConfig extends IContentConfig {
 
 	/** Button text (shown in dropdown) */
 	text: string;
+
+	/**
+	 * Button text default - if no button specific text, or language string for
+	 * the button is given.
+	 */
+	textDefault: string;
 }
 
 export interface ISearchClear extends Partial<ISearchClearConfig> {
@@ -20,17 +26,23 @@ export default {
 	defaults: {
 		className: 'searchClear',
 		icon: 'searchClear',
-		text: 'Clear Search'
+		text: null,
+		textDefault: 'Clear Search'
 	},
 
 	init(config) {
 		let dt = this.dt();
 		let btn = new Button(dt, this)
-			.text(dt.i18n('columnControl.searchClear', config.text))
+			.text(
+				config.text ??
+					dt.i18n('columnControl.searchClear', config.textDefault)
+			)
 			.icon(config.icon)
 			.className(config.className)
 			.handler(() => {
-				(dt.column(this.idx()) as any).columnControl.searchClear().draw();
+				(dt.column(this.idx()) as any).columnControl
+					.searchClear()
+					.draw();
 			})
 			.enable(false);
 

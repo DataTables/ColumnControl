@@ -28,6 +28,9 @@ export interface ISearchListConfig extends IContentConfig {
 
 	/** Text shown above the search list. `[title]` will be replaced by the column title. */
 	title: string;
+
+	/** Fallback for the title if nothing is given */
+	titleDefault: string;
 }
 
 export interface ISearchList extends Partial<ISearchListConfig> {
@@ -185,7 +188,8 @@ export default {
 		orthogonal: 'display',
 		search: true,
 		select: true,
-		title: ''
+		title: null,
+		titleDefault: ''
 	},
 
 	init(config) {
@@ -236,9 +240,10 @@ export default {
 		})
 			.searchListener(dt)
 			.title(
-				dt
-					.i18n('columnControl.searchList', config.title)
-					.replace('[title]', dt.column(this.idx()).title())
+				config.title ??
+					dt
+						.i18n('columnControl.searchList', config.titleDefault)
+						.replace('[title]', dt.column(this.idx()).title())
 			)
 			.handler((e, btn, btns, redraw) => {
 				if (btn) {

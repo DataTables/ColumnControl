@@ -1,6 +1,6 @@
 import Button from '../Button';
-import { IContentPlugin, IContentConfig } from './content';
-import { rowGroupAdd, rowGroupRemove, rowGroupApplied } from './rowGroup';
+import { IContentConfig, IContentPlugin } from './content';
+import { rowGroupAdd, rowGroupApplied } from './rowGroup';
 
 export interface IRowGroupAdd extends IContentConfig {
 	/** Button class name */
@@ -14,6 +14,12 @@ export interface IRowGroupAdd extends IContentConfig {
 
 	/** Button text (shown in dropdown) */
 	text: string;
+
+	/**
+	 * Button text default - if no button specific text, or language string for
+	 * the button is given.
+	 */
+	textDefault: string;
 }
 
 export interface IOrderAsc extends Partial<IRowGroupAdd> {
@@ -25,13 +31,17 @@ export default {
 		className: 'rowGroupAdd',
 		icon: 'groupAdd',
 		order: true,
-		text: 'Add to grouping'
+		text: null,
+		textDefault: 'Add to grouping'
 	},
 
 	init(config) {
 		let dt = this.dt();
 		let btn = new Button(dt, this)
-			.text(dt.i18n('columnControl.rowGroup', config.text))
+			.text(
+				config.text ??
+					dt.i18n('columnControl.rowGroup', config.textDefault)
+			)
 			.icon(config.icon)
 			.className(config.className)
 			.handler(() => {
@@ -50,7 +60,7 @@ export default {
 			let applied = rowGroupApplied(dt);
 			let ours = dt.column(this.idx()).dataSrc();
 
-			btn.enable(! applied.includes(ours));
+			btn.enable(!applied.includes(ours));
 		});
 
 		return btn.element();

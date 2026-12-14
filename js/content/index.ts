@@ -28,34 +28,34 @@ import spacer, { ISpacer } from './spacer';
 import title, { ITitle } from './title';
 
 export type IContentConfig =
-	| IColVis
-	| IColVisDropdown
-	| IDropdown
-	| IInfo
-	| IReorder
-	| IReorderLeft
-	| IReorderRight
-	| IOrder
-	| IOrderAddAsc
-	| IOrderAddDesc
-	| IOrderAsc
-	| IOrderClear
-	| IOrderDesc
-	| IOrderRemove
-	| IOrderStatus
-	| IRowGroup
-	| IRowGroupAdd
-	| IRowGroupClear
-	| IRowGroupRemove
-	| ISearch
-	| ISearchClear
-	| ISearchDropdown
-	| ISearchDateTime
-	| ISearchList
-	| ISearchNumber
-	| ISearchText
-	| ISpacer
-	| ITitle;
+	| Omit<IColVis, 'textDefault' | 'titleDefault'>
+	| Omit<IColVisDropdown, 'textDefault'>
+	| Omit<IDropdown, 'textDefault'>
+	| Omit<IInfo, 'textDefault'>
+	| Omit<IReorder, 'textDefault'>
+	| Omit<IReorderLeft, 'textDefault'>
+	| Omit<IReorderRight, 'textDefault'>
+	| Omit<IOrder, 'textDefault'>
+	| Omit<IOrderAddAsc, 'textDefault'>
+	| Omit<IOrderAddDesc, 'textDefault'>
+	| Omit<IOrderAsc, 'textDefault'>
+	| Omit<IOrderClear, 'textDefault'>
+	| Omit<IOrderDesc, 'textDefault'>
+	| Omit<IOrderRemove, 'textDefault'>
+	| Omit<IOrderStatus, 'textDefault'>
+	| Omit<IRowGroup, 'textDefault'>
+	| Omit<IRowGroupAdd, 'textDefault'>
+	| Omit<IRowGroupClear, 'textDefault'>
+	| Omit<IRowGroupRemove, 'textDefault'>
+	| Omit<ISearch, 'textDefault'>
+	| Omit<ISearchClear, 'textDefault'>
+	| Omit<ISearchDropdown, 'textDefault'>
+	| Omit<ISearchDateTime, 'textDefault'>
+	| Omit<ISearchList, 'textDefault' | 'titleDefault'>
+	| Omit<ISearchNumber, 'textDefault'>
+	| Omit<ISearchText, 'textDefault'>
+	| Omit<ISpacer, 'textDefault'>
+	| Omit<ITitle, 'textDefault'>;
 
 const contentTypes = {
 	colVis,

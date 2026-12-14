@@ -31,7 +31,13 @@ export interface IDropdownConfig extends IContentConfig {
 	iconActive: string;
 
 	/** Button text (shown in an existing dropdown, not at the top level) */
-	text: string;
+	text: string | null;
+
+	/**
+	 * Button text default - if no button specific text, or language string for
+	 * the button is given.
+	 */
+	textDefault: string;
 }
 
 export interface IDropdown extends Partial<IDropdownConfig> {
@@ -273,7 +279,8 @@ const dropdownContent = {
 		content: [],
 		icon: 'menu',
 		iconActive: '',
-		text: 'More...'
+		text: null,
+		textDefault: 'More...'
 	},
 
 	init(config) {
@@ -290,7 +297,10 @@ const dropdownContent = {
 			btn.element().setAttribute('aria-expanded', 'false');
 		};
 		dropdown.setAttribute('role', 'dialog');
-		dropdown.setAttribute('aria-label', dt.i18n('columnControl.dropdown', config.text));
+		dropdown.setAttribute(
+			'aria-label',
+			config.text ?? dt.i18n('columnControl.dropdown', config.textDefault)
+		);
 
 		if (config.dropdownClass) {
 			addClass(dropdown, config.dropdownClass.split(' '));
@@ -308,7 +318,7 @@ const dropdownContent = {
 		let liner = dropdown.childNodes[0] as HTMLDivElement;
 
 		let btn = new Button(dt, this)
-			.text(dt.i18n('columnControl.dropdown', config.text))
+			.text(config.text ?? dt.i18n('columnControl.dropdown', config.textDefault))
 			.icon(config.icon, config.iconActive)
 			.className(config.className)
 			.dropdownDisplay(liner)

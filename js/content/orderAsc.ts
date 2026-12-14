@@ -1,5 +1,5 @@
 import Button from '../Button';
-import { IContentPlugin, IContentConfig } from './content';
+import { IContentConfig, IContentPlugin } from './content';
 
 export interface IOrderAscConfig extends IContentConfig {
 	/** Button class name */
@@ -10,6 +10,12 @@ export interface IOrderAscConfig extends IContentConfig {
 
 	/** Button text (shown in dropdown) */
 	text: string;
+
+	/**
+	 * Button text default - if no button specific text, or language string for
+	 * the button is given.
+	 */
+	textDefault: string;
 }
 
 export interface IOrderAsc extends Partial<IOrderAscConfig> {
@@ -20,13 +26,17 @@ export default {
 	defaults: {
 		className: 'orderAsc',
 		icon: 'orderAsc',
-		text: 'Sort Ascending'
+		text: null,
+		textDefault: 'Sort Ascending'
 	},
 
 	init(config) {
 		let dt = this.dt();
 		let btn = new Button(dt, this)
-			.text(dt.i18n('columnControl.orderAsc', config.text))
+			.text(
+				config.text ??
+					dt.i18n('columnControl.orderAsc', config.textDefault)
+			)
 			.icon(config.icon)
 			.className(config.className)
 			.handler(() => {
@@ -41,7 +51,9 @@ export default {
 			});
 
 		dt.on('order', (e, s, order) => {
-			let found = order.some((o) => o.col === this.idx() && o.dir === 'asc');
+			let found = order.some(
+				o => o.col === this.idx() && o.dir === 'asc'
+			);
 
 			btn.active(found);
 		});

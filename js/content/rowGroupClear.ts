@@ -1,5 +1,5 @@
 import Button from '../Button';
-import { IContentPlugin, IContentConfig } from './content';
+import { IContentConfig, IContentPlugin } from './content';
 import { rowGroupApplied, rowGroupClear } from './rowGroup';
 
 export interface IRowGroupClear extends IContentConfig {
@@ -11,6 +11,12 @@ export interface IRowGroupClear extends IContentConfig {
 
 	/** Button text (shown in dropdown) */
 	text: string;
+
+	/**
+	 * Button text default - if no button specific text, or language string for
+	 * the button is given.
+	 */
+	textDefault: string;
 }
 
 export interface IOrderAsc extends Partial<IRowGroupClear> {
@@ -21,13 +27,17 @@ export default {
 	defaults: {
 		className: 'rowGroupClear',
 		icon: 'groupClear',
-		text: 'Clear all grouping'
+		text: null,
+		textDefault: 'Clear all grouping'
 	},
 
 	init(config) {
 		let dt = this.dt();
 		let btn = new Button(dt, this)
-			.text(dt.i18n('columnControl.rowGroup', config.text))
+			.text(
+				config.text ??
+					dt.i18n('columnControl.rowGroup', config.textDefault)
+			)
 			.icon(config.icon)
 			.className(config.className)
 			.handler(() => {
