@@ -1,0 +1,74 @@
+@use "sass:meta";
+
+:root {
+	--dtcc-button_background: transparent;
+	--dtcc-button_border: none;
+	--dtcc-button_border-radius: 3px;
+	--dtcc-button_opacity: 0.4;
+	--dtcc-button_padding: 3px;
+	--dtcc-button_disabled-opacity: 0.6;
+	--dtcc-button_empty-opacity: 0.8;
+
+	--dtcc-button_hover-border: none;
+	--dtcc-button_hover-background: var(--bs-bg-2);
+	--dtcc-button_hover-opacity: 0.9;
+
+	--dtcc-button-icon_color: var(--bs-fg-body);
+	--dtcc-button-icon_size: 16px;
+	--dtcc-button-icon_margin: 0.75em;
+
+	--dtcc-spacer_border: var(--bs-border-width) solid var(--bs-border-color);
+	--dtcc-spacer_margin: 0.5em;
+
+	--dtcc-title_background: var(--bs-bg-2);
+	--dtcc-title_border-left: none;
+	--dtcc-title_border-right: none;
+	--dtcc-title_border-top: none;
+	--dtcc-title_border-bottom: ;
+	--dtcc-title_margin: 0;
+	--dtcc-title_padding: 0.5em 0;
+	--dtcc-title_text-align: center;
+
+	--dtcc-search-icon_color: var(--bs-fg-body);
+	--dtcc-search-icon_hover-background: var(--bs-bg-2);
+	--dtcc-search-icon_opacity: 0.4;
+	--dtcc-search-icon_size: 16px;
+
+	--dtcc-search-input_border: var(--bs-border-width) solid var(--bs-border-color);
+	--dtcc-search-input_background-color: var(--bs-bg-body);
+	--dtcc-search-input_background: var(--bs-bg-body);
+	--dtcc-search-input_border-radius: var(--bs-radius-3);
+	--dtcc-search-input_padding: .25rem .5rem;
+	--dtcc-search-input_flexCalc: 28px;
+
+	--dtcc-search-clear_right: 15px;
+	--dtcc-search-clear_bottom: 5px;
+	--dtcc-search-input_margin-top: 0.5em;
+	--dtcc-search-input_padding-right: 32px;
+
+	--dtcc-list-buttons_max-height: 300px;
+	--dtcc-list-buttons_background: var(--bs-menu-bg);
+
+	.menu {
+		--dtcc-dropdown_background: var(--bs-menu-bg);
+		--dtcc-dropdown_border: var(--bs-menu-border-width,var(--bs-border-width)) solid var(--bs-menu-border-color,var(--bs-border-color-translucent));
+		--dtcc-dropdown_border-radius: var(--bs-menu-border-radius,var(--bs-radius-7));
+		--dtcc-dropdown_box-shadow: var(--bs-menu-box-shadow);
+		--dtcc-dropdown_margin: 3px 0 0 0;
+		--dtcc-dropdown_padding: var(--bs-menu-padding-y) var(--bs-menu-padding-x);
+		--dtcc-dropdown_width: 250px;
+		--dtcc-dropdown_z-index: var(--bs-menu-zindex);
+
+		--dtcc-dropdown-button_background: transparent;
+		--dtcc-dropdown-button_border: none;
+		--dtcc-dropdown-button_border-radius: var(--bs-menu-item-border-radius, 0);
+		--dtcc-dropdown-button_color: var(--bs-menu-link-color);
+		--dtcc-dropdown-button_padding: var(--bs-menu-item-padding-y) var(--bs-menu-item-padding-x);
+		--dtcc-dropdown-button_hover-background: var(--bs-theme-bg-subtle, var(--bs-menu-item-hover-bg));
+
+		--dtcc-dropdown-icon_vertical-align: top;
+		--dtcc-dropdown-search_padding: 0.5em 1em;
+	}
+}
+
+@include meta.load-css('shared.scss');

@@ -61,6 +61,7 @@
 
 		--dtcc-dropdown-button_background: hsl(var(--bulma-dropdown-item-h),var(--bulma-dropdown-item-s),calc(var(--bulma-dropdown-item-background-l) + var(--bulma-dropdown-item-background-l-delta)));
 		--dtcc-dropdown-button_border: none;
+		--dtcc-dropdown-button_border-radius: 0;
 		--dtcc-dropdown-button_color: hsl(var(--bulma-dropdown-item-h),var(--bulma-dropdown-item-s),var(--bulma-dropdown-item-color-l));
 		--dtcc-dropdown-button_padding: .375rem 1rem;
 		--dtcc-dropdown-button_hover-background: var(--bulma-background);

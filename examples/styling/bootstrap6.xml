@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<dt-example table-type="html" order="3" framework="bootstrap6">
+
+<css lib="datatables columncontrol"/>
+<js lib="datatables columncontrol">
+<![CDATA[
+
+new DataTable('#example', {
+	columnControl: [
+		{
+			target: 0,
+			content: [
+				'order',
+				[
+					'orderAsc',
+					'orderDesc',
+					'spacer',
+					'orderAddAsc',
+					'orderAddDesc',
+					'spacer',
+					'orderRemove'
+				]
+			]
+		},
+		{
+			target: 1,
+			content: ['search']
+		}
+	],
+	ordering: {
+		handler: false,
+		indicators: false
+	}
+});
+
+]]>
+</js>
+
+<title lib="ColumnControl">Bootstrap 6</title>
+
+<info><![CDATA[
+
+This example shows DataTables and ColumnControl with Bootstrap 6 styling integration. Please note that all of the general examples for ColumnControl can be styled with Bootstrap or any of the other styling integration using the options at the top right of the window, however, this example is explicitly Bootstrap 6 styled.
+
+ColumnControl is setup in this example to show a range of content type with the Bootstrap styling. Specifically the `-content order` button is shown and followed by a dropdown with a list of various ordering control buttons. A second row in the header is used to display search inputs.
+
+]]></info>
+
+</dt-example>
+
