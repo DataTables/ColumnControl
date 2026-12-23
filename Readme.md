@@ -5,7 +5,9 @@ The ColumnControl extension for [DataTables](https://datatables.net/) adds colum
 
 ## Installation
 
-To use ColumControl the primary way to obtain the software is to use the [DataTables downloader](//datatables.net/download). This has detailed instructions for how to use the software via the [DataTables CDN](//cdn.datatables.net), or via a package manager such as NPM ([`datatables.net-columncontrol`](https://www.npmjs.com/package/datatables.net-columncontrol)).
+The primary way to obtain ColumnControl is to use the [DataTables download builder](//datatables.net/download/) and select the "ColumnControl" option, along with any other components (and styling) you want to use in your tables.
+
+The download builder provides instructions for how to use the software via the [DataTables CDN](https://cdn.datatables.net), or via a package manager such as NPM ([`datatables.net-columncontrol`](https://www.npmjs.com/package/datatables.net-columncontrol)).
 
 See the [documentation](https://datatables.net/manual/extensions/columncontrol/installation) for full details.
 
